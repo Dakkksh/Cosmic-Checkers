@@ -4,7 +4,6 @@ A 3D, space-themed checkers game that runs right in your browser. Two players ta
 
 🎮 **[Play it live](https://cosmiccheckerscosmmiccheckers.vercel.app/)**
 
-![Cosmic Checkers screenshot](./screenshot.png)
 
 ## Features
 
