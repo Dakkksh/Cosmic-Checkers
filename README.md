@@ -4,19 +4,20 @@ A 3D, space-themed checkers game that runs right in your browser. Two players ta
 
 🎮 **[Play it live](https://cosmiccheckerscosmmiccheckers.vercel.app/)**
 
-
+![Cosmic Checkers screenshot](./screenshot.png)
 
 ## Features
 
 - **3D board and pieces** rendered with Three.js via React Three Fiber
 - **Local two-player mode** (Black vs White, taking turns on the same device)
 - **Move highlighting**: select a piece and its legal moves light up green
-- **Captures and king promotion**: jump over opponent pieces, and reach the far row to get crowned
+- **Full checkers rules**: mandatory captures, multi-jump chains, and king promotion
+- **Win detection** with a game-over screen and a Play again button
 - **Auto-rotating board** that flips 180° after each turn
 - **Orbit camera**: drag to rotate and scroll to zoom
 - **Live stats panel** showing whose turn it is, pieces remaining, and kings per side
 - **Animated starfield** with twinkling and shooting stars
-- **Sound effects and background music** with a mute toggle
+- **Sound effects and ambient music**, generated in code with the Web Audio API (no audio files), with a mute toggle
 - **Reset button** to start a new game any time
 
 ## How to Play
@@ -24,9 +25,10 @@ A 3D, space-themed checkers game that runs right in your browser. Two players ta
 1. Black moves first. Click one of your pieces to select it.
 2. Click a highlighted green square to move there.
 3. Pieces move diagonally forward onto empty squares.
-4. Jump over an adjacent opponent piece into the empty square behind it to capture it.
-5. Reach the opposite end of the board to become a king 👑. Kings can move and capture both forward and backward.
-6. Use the buttons in the top-right to mute the sound or reset the game.
+4. Jump over an adjacent opponent piece into the empty square behind it to capture it. **Captures are mandatory**, and if the same piece can jump again, you must keep jumping.
+5. Reach the opposite end of the board to become a king 👑. Kings can move and capture both forward and backward. Becoming a king ends your turn.
+6. You win by capturing all enemy pieces or leaving your opponent with no legal moves.
+7. Use the buttons in the top-right to mute the sound or restart the game.
 
 ## Tech Stack
 
@@ -36,7 +38,7 @@ A 3D, space-themed checkers game that runs right in your browser. Two players ta
 | Build tool | [Vite](https://vitejs.dev) |
 | 3D graphics | [Three.js](https://threejs.org), [@react-three/fiber](https://github.com/pmndrs/react-three-fiber), [@react-three/drei](https://github.com/pmndrs/drei) |
 | Styling | [Tailwind CSS](https://tailwindcss.com) |
-| Audio | [Howler.js](https://howlerjs.com) |
+| Audio | Web Audio API (sounds generated in code) |
 | Icons | [Lucide React](https://lucide.dev) |
 | Hosting | [Vercel](https://vercel.com) |
 
@@ -65,20 +67,19 @@ npm run lint      # run ESLint
 
 ```
 src/
-├── App.tsx                  # Game state, move logic, camera, UI overlay
+├── App.tsx                  # Game flow, camera, UI overlay
+├── game.ts                  # Rules engine: legal moves, captures, multi-jumps, kings
+├── sfx.ts                   # Generated sound effects and ambient music
 ├── types.ts                 # Position, Piece, GameState types
 ├── components/
 │   ├── GameBoard.tsx        # 3D board, squares, click handling, rotation
 │   ├── Piece.tsx            # 3D checker piece (regular and king)
 │   ├── Stars.tsx            # Animated starfield background
-│   └── AudioManager.tsx     # Sound effects and background music
-└── assests/                 # Static images
+│   └── AudioManager.tsx     # Audio unlock and mute handling
 ```
 
 ## Roadmap
 
-- [ ] Win detection and game-over screen
-- [ ] Mandatory captures and multi-jump chains
 - [ ] Play against a computer opponent
 - [ ] Online multiplayer
 - [ ] Move history and undo
