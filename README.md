@@ -2,7 +2,7 @@
 
 A 3D, space-themed checkers game that runs right in your browser. Two players take turns on a board floating in a starfield, and the board spins around after every move so each player gets their own view.
 
-🎮 **[Play it live](YOUR_VERCEL_LINK_HERE)**
+🎮 **[[Play it live](YOUR_VERCEL_LINK_HERE)](https://cosmiccheckerscosmmiccheckers.vercel.app/)**
 
 
 ## Features
