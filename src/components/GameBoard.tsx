@@ -1,34 +1,10 @@
-import { useMemo, useRef } from 'react';
+import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
+import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { Piece } from './Piece';
 import { GameState, Position } from '../types';
-
-// Light, subtle grain texture drawn in code (no external image files). It is close to white,
-// so the original slate and ice square colours show through, and the brown border stays brown.
-const createBoardTexture = () => {
-  const size = 256;
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = size;
-  const g = canvas.getContext('2d')!;
-  g.fillStyle = '#f2f2f2';
-  g.fillRect(0, 0, size, size);
-  for (let i = 0; i < 70; i++) {
-    const y = Math.random() * size;
-    g.strokeStyle = `rgba(0, 0, 0, ${0.03 + Math.random() * 0.07})`;
-    g.lineWidth = 0.5 + Math.random() * 1.5;
-    g.beginPath();
-    g.moveTo(0, y);
-    for (let x = 0; x <= size; x += 32) {
-      g.lineTo(x, y + Math.sin(x * 0.05 + i) * 2);
-    }
-    g.stroke();
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-  texture.repeat.set(2, 2);
-  return texture;
-};
+import iceWallpaper from "../assests/image.png"
 
 interface GameBoardProps {
   gameState: GameState;
@@ -37,7 +13,6 @@ interface GameBoardProps {
   onMove: (from: Position, to: Position) => void;
   selectedPiece: Position | null;
   validMoves: Position[];
-  movablePieces: Position[];
   boardRotation: number;
 }
 
@@ -48,11 +23,12 @@ export const GameBoard = ({
   onMove,
   selectedPiece,
   validMoves,
-  movablePieces,
   boardRotation
 }: GameBoardProps) => {
   const boardRef = useRef<THREE.Group>(null);
-  const woodTexture = useMemo(createBoardTexture, []);
+  const woodTexture = useTexture('https://images.unsplash.com/photo-1601055283742-8b27e81b5553?auto=format&fit=crop&q=80&w=512');
+  woodTexture.wrapS = woodTexture.wrapT = THREE.RepeatWrapping;
+  woodTexture.repeat.set(4, 4);
 
   useFrame((_, delta) => {
     if (boardRef.current) {
@@ -120,7 +96,6 @@ export const GameBoard = ({
             color={piece.color}
             isKing={piece.isKing}
             isSelected={selectedPiece?.x === Number(x) && selectedPiece?.z === Number(z)}
-            canMove={movablePieces.some(m => m.x === Number(x) && m.z === Number(z))}
           />
         ))
       )}
